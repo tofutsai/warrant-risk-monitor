@@ -6,4 +6,5 @@ public interface IHedgingService
 {
     Task<List<WarrantDto>> GetWarrantsAsync(string? keyword);
     Task<WarrantDto?> GetWarrantByIdAsync(string warrantId);
+    Task<CalculationResultDto> CalculateAsync(TrialRequestDto request);
 }

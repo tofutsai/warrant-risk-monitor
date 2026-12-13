@@ -44,5 +44,23 @@ namespace WarrantRiskMonitor.Api.Controllers
 
             return Ok(ApiResponse<WarrantDto>.Ok(warrant));
         }
+
+        [HttpPost("calculate")]
+        public async Task<ActionResult<ApiResponse<CalculationResultDto>>> Calculate([FromBody] TrialRequestDto request)
+        {
+            try
+            {
+                var result = await _hedgingService.CalculateAsync(request);
+                return Ok(ApiResponse<CalculationResultDto>.Ok(result, "試算完成"));
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ApiResponse<CalculationResultDto>.Fail(ex.Message));
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ApiResponse<CalculationResultDto>.Fail(ex.Message));
+            }
+        }
     }
 }
