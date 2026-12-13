@@ -1,6 +1,8 @@
-﻿namespace WarrantRiskMonitor.Api.Services.Interfaces;
+﻿using WarrantRiskMonitor.Api.Models.DTOs;
+
+namespace WarrantRiskMonitor.Api.Services.Interfaces;
 
 public interface IHedgingService
 {
-
+    Task<List<WarrantDto>> GetWarrantsAsync(string? keyword);
 }
