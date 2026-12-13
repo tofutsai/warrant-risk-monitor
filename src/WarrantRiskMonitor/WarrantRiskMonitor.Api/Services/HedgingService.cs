@@ -39,4 +39,26 @@ public class HedgingService : IHedgingService
                 w.PositionQty))
             .ToListAsync();
     }
+
+    /// <summary>
+    /// 取得單一權證明細資料
+    /// </summary>
+    /// <param name="warrantId"></param>
+    /// <returns></returns>
+    public async Task<WarrantDto?> GetWarrantByIdAsync(string warrantId)
+    {
+        var normalizedId = warrantId.Trim().ToUpper();
+
+        return await _context.WarrantMasters
+            .AsNoTracking()
+            .Where(w => w.WarrantId == normalizedId)
+            .Select(w => new WarrantDto(
+                w.WarrantId,
+                w.StrikePrice,
+                w.ConversionRatio,
+                w.WarrantType,
+                w.PositionQty))
+            .FirstOrDefaultAsync();
+    }
+
 }
