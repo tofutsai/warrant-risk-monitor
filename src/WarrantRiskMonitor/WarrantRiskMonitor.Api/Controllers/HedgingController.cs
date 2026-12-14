@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using WarrantRiskMonitor.Api.Models.DTOs;
 using WarrantRiskMonitor.Api.Services.Interfaces;
 
