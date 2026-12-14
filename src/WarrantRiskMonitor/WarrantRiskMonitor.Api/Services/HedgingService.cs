@@ -108,6 +108,32 @@ public class HedgingService : IHedgingService
             log.CreatedTime);
     }
 
+    /// <summary>
+    /// 查詢該檔權證最近 10 筆存檔紀錄
+    /// </summary>
+    /// <param name="warrantId"></param>
+    /// <param name="take"></param>
+    /// <returns></returns>
+    public async Task<List<TrialLogDto>> GetRecentTrialsAsync(string warrantId, int take = 10)
+    {
+        var normalizedId = warrantId.Trim().ToUpper();
+
+        return await _context.WarrantTrialLogs
+            .AsNoTracking()
+            .Where(t => t.WarrantId == normalizedId)
+            .OrderByDescending(t => t.CreatedTime)
+            .ThenByDescending(t => t.LogId)
+            .Take(take)
+            .Select(t => new TrialLogDto(
+                t.LogId,
+                t.WarrantId,
+                t.MarketPrice,
+                t.TheoryPrice,
+                t.HedgeQty,
+                t.CreatedTime))
+            .ToListAsync();
+    }
+
     #region private methods
 
     private static void ValidateMarketPrice(decimal marketPrice)

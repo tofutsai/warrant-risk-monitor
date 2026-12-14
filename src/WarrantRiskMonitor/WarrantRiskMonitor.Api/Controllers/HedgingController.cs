@@ -90,5 +90,18 @@ namespace WarrantRiskMonitor.Api.Controllers
                 return NotFound(ApiResponse<TrialLogDto>.Fail(ex.Message));
             }
         }
+
+        /// <summary>
+        /// 查詢該檔權證最近 10 筆存檔紀錄
+        /// </summary>
+        /// <param name="warrantId"></param>
+        /// <returns></returns>
+        [HttpGet("warrants/{warrantId}/trials")]
+        public async Task<ActionResult<ApiResponse<List<TrialLogDto>>>> GetRecentTrials(string warrantId)
+        {
+            var logs = await _hedgingService.GetRecentTrialsAsync(warrantId, 10);
+
+            return Ok(ApiResponse<List<TrialLogDto>>.Ok(logs));
+        }
     }
 }

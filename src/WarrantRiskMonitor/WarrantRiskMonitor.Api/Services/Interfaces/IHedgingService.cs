@@ -8,4 +8,5 @@ public interface IHedgingService
     Task<WarrantDto?> GetWarrantByIdAsync(string warrantId);
     Task<CalculationResultDto> CalculateAsync(TrialRequestDto request);
     Task<TrialLogDto> SaveTrialAsync(TrialRequestDto request);
+    Task<List<TrialLogDto>> GetRecentTrialsAsync(string warrantId, int take = 10);
 }
