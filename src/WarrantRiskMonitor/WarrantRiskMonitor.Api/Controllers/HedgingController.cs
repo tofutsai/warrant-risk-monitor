@@ -45,6 +45,11 @@ namespace WarrantRiskMonitor.Api.Controllers
             return Ok(ApiResponse<WarrantDto>.Ok(warrant));
         }
 
+        /// <summary>
+        /// 即時試算（純計算，不寫入 DB）
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [HttpPost("calculate")]
         public async Task<ActionResult<ApiResponse<CalculationResultDto>>> Calculate([FromBody] TrialRequestDto request)
         {
@@ -60,6 +65,29 @@ namespace WarrantRiskMonitor.Api.Controllers
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ApiResponse<CalculationResultDto>.Fail(ex.Message));
+            }
+        }
+
+        /// <summary>
+        /// 儲存試算結果
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost("trials")]
+        public async Task<ActionResult<ApiResponse<TrialLogDto>>> SaveTrial([FromBody] TrialRequestDto request)
+        {
+            try
+            {
+                var savedLog = await _hedgingService.SaveTrialAsync(request);
+                return Ok(ApiResponse<TrialLogDto>.Ok(savedLog, "試算結果已成功存檔！"));
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ApiResponse<TrialLogDto>.Fail(ex.Message));
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ApiResponse<TrialLogDto>.Fail(ex.Message));
             }
         }
     }

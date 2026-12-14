@@ -75,6 +75,39 @@ public class HedgingService : IHedgingService
         return ComputeHedging(warrant, request.MarketPrice);
     }
 
+    /// <summary>
+    /// 儲存試算結果
+    /// </summary>
+    /// <param name="request"></param>
+    /// <returns></returns>
+    public async Task<TrialLogDto> SaveTrialAsync(TrialRequestDto request)
+    {
+        ValidateMarketPrice(request.MarketPrice);
+
+        var warrant = await FindWarrantOrThrowAsync(request.WarrantId);
+        var calc = ComputeHedging(warrant, request.MarketPrice);
+
+        var log = new WarrantTrialLog
+        {
+            WarrantId = warrant.WarrantId,
+            MarketPrice = calc.MarketPrice,
+            TheoryPrice = calc.TheoryPrice,
+            HedgeQty = calc.HedgeQty,
+            CreatedTime = DateTime.Now
+        };
+
+        _context.WarrantTrialLogs.Add(log);
+        await _context.SaveChangesAsync();
+
+        return new TrialLogDto(
+            log.LogId,
+            log.WarrantId,
+            log.MarketPrice,
+            log.TheoryPrice,
+            log.HedgeQty,
+            log.CreatedTime);
+    }
+
     #region private methods
 
     private static void ValidateMarketPrice(decimal marketPrice)
@@ -148,5 +181,6 @@ public class HedgingService : IHedgingService
             theoryPrice,
             hedgeQty);
     }
+
     #endregion
 }
