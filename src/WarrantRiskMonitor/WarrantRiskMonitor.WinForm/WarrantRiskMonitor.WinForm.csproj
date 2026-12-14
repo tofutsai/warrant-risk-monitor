@@ -55,6 +55,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\ApiResponse.cs" />
+    <Compile Include="Models\CalculationRequestDto.cs" />
+    <Compile Include="Models\CalculationResultDto.cs" />
+    <Compile Include="Models\TrialLogDto.cs" />
+    <Compile Include="Models\WarrantDetailDto.cs" />
+    <Compile Include="Models\WarrantSummaryDto.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
